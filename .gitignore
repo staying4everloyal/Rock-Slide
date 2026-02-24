@@ -1,0 +1,7 @@
+.pio/
+.pioenvs/
+.vscode/
+build/
+env/
+*.pyc
+__pycache__/
