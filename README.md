@@ -95,6 +95,20 @@ If you want, I can:
 
 Note: test commit made to verify git push from local environment (2026-02-24).
 
+**Wiring**
+
+- **Power:** Connect the audio DAC or I2S amplifier VCC to 3.3V and GND to a common ground with the ESP32-S3 board.
+- **I2S pins (example mappings):** use GPIO numbers for BCLK (bit clock), LRCK/WS (word select), and DOUT (data out).
+	- **Example (used in repo):** `audio.setPinout(26, 25, 22);` — BCLK=26, LRCK/WS=25, DOUT=22
+	- **Alternative common mapping:** `audio.setPinout(18, 5, 23);`
+	- **Another option:** `audio.setPinout(14, 15, 13);`
+- **Notes:**
+	- Avoid pins reserved for USB/flash or strapping pins on your board; consult your board's pinout.
+	- If you get `ws_io_num invalid`, the LRCK/WS pin you've selected is unsupported by the I2S driver for that board — pick a different GPIO.
+	- For the MAX98357A (I2S DAC): connect `DIN` on the DAC to the ESP32 `DOUT` pin, `LRC/WS` to LRCK, and `BCLK` to BCLK.
+
+See docs/wiring.md for a more detailed diagram and checklist.
+
 Secrets and WiFi
 
 - To avoid committing credentials, copy `include/secrets.example.h` to `include/secrets.h` and fill in your `WIFI_SSID` and `WIFI_PASS`.
